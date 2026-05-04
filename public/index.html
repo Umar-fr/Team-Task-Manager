@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Team Task Manager</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <section id="authScreen" class="auth-shell">
+      <div class="auth-panel">
+        <div class="brand-lockup">
+          <span class="brand-mark">T</span>
+          <div>
+            <strong>Team Task Manager</strong>
+            <span>Projects, people, progress</span>
+          </div>
+        </div>
+
+        <div class="auth-tabs" role="tablist" aria-label="Authentication">
+          <button class="auth-tab active" type="button" data-auth-mode="login">Login</button>
+          <button class="auth-tab" type="button" data-auth-mode="signup">Sign up</button>
+        </div>
+
+        <form id="authForm" class="stacked-form">
+          <label id="nameField" class="field hidden">
+            <span>Name</span>
+            <input id="authName" name="name" autocomplete="name" maxlength="80" />
+          </label>
+
+          <label class="field">
+            <span>Email</span>
+            <input id="authEmail" name="email" type="email" autocomplete="email" required maxlength="180" />
+          </label>
+
+          <label class="field">
+            <span>Password</span>
+            <input
+              id="authPassword"
+              name="password"
+              type="password"
+              autocomplete="current-password"
+              required
+              minlength="8"
+              maxlength="200"
+            />
+          </label>
+
+          <button id="authSubmit" class="primary-button" type="submit">Login</button>
+          <p id="authMessage" class="form-message" role="alert"></p>
+        </form>
+      </div>
+    </section>
+
+    <div id="appShell" class="app-shell hidden">
+      <aside class="sidebar">
+        <div class="brand-lockup sidebar-brand">
+          <span class="brand-mark">T</span>
+          <div>
+            <strong>Team Task Manager</strong>
+            <span id="userRoleLabel">Member</span>
+          </div>
+        </div>
+
+        <nav class="nav-list" aria-label="Primary">
+          <button type="button" data-view="dashboard" class="nav-button active">Dashboard</button>
+          <button type="button" data-view="projects" class="nav-button">Projects</button>
+          <button type="button" data-view="tasks" class="nav-button">Tasks</button>
+          <button type="button" data-view="team" class="nav-button">Team</button>
+        </nav>
+
+        <div class="side-section">
+          <div class="side-heading">
+            <span>Projects</span>
+            <span id="projectCount" class="count-pill">0</span>
+          </div>
+          <div id="projectList" class="project-list"></div>
+        </div>
+      </aside>
+
+      <main class="main">
+        <header class="topbar">
+          <div class="page-title-wrap">
+            <h1 id="pageTitle">Dashboard</h1>
+            <p id="pageSubtitle"></p>
+          </div>
+          <div class="top-actions">
+            <div id="currentUser" class="user-pill"></div>
+            <button id="logoutButton" class="ghost-button" type="button">Logout</button>
+          </div>
+        </header>
+
+        <section id="dashboardView" class="view"></section>
+        <section id="projectsView" class="view hidden"></section>
+        <section id="tasksView" class="view hidden"></section>
+        <section id="teamView" class="view hidden"></section>
+      </main>
+    </div>
+
+    <script src="/app.js"></script>
+  </body>
+</html>
